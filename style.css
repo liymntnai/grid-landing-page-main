@@ -1,0 +1,280 @@
+/* Utilities */
+:root {
+    --white: hsl(0, 0%, 100%);
+    --blue-200: hsl(224, 100%, 95%);
+    --blue-400: hsl(220, 100%, 64%);
+    --blue-600: hsl(228, 100%, 60%);
+    --blue-700: hsl(228, 99%, 58%);
+
+}
+@font-face {
+  font-family: 'Inter';
+  src: url(assets/fonts/inter/inter-variable.ttf) format('truetype');
+}
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: 'Inter', sans-serif;
+}
+.attribution {
+    font-size: 11px;
+    text-align: center;
+}
+
+.attribution a {
+    color: hsl(228, 45%, 44%);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+}
+
+.grid-row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+}
+
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+}
+
+.flex-v {
+    display: flex;
+    flex-direction: column;
+}
+
+.gap-8 {
+    gap: 8px;
+}
+
+.gap-16 {
+    gap: 16px;
+}
+
+.gap-24 {
+    gap: 24px;
+}
+
+.gap-32 {
+    gap: 32px;
+}
+
+.gap-64 {
+    gap: 64px;
+}
+
+.gap-80 {
+    gap: 80px;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--blue-600);
+    color: var(--white);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Selecting all body elements except the navbar and menu */
+body.active :not(.menu, .nav, .menu-links, .logo, .bar, a, .hamburger) {
+    background-color: var(--blue-700);
+
+}
+
+/* Fonts */
+h1 {
+    max-width: 480px;
+    font-size: 64px;
+    font-weight: 500;
+}
+
+h2 {
+    font-weight: 500;
+    font-size: 32px;
+}
+
+.p1 {
+    /* (paragraph) */
+    line-height: 160%;
+    font-size: 17px;
+}
+
+.p2 {
+    /* (stat descriptions, nav, footer) */
+    line-height: 160%;
+    font-size: 14px;
+}
+
+.bold {
+    font-weight: 600;
+}
+
+/* --- */
+
+.hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.hamburger * {
+    background-color: var(--white);
+    width: 26px;
+    height: 4px;
+    transition: transform .5s ease-in-out;
+}
+
+.hamburger.active .bar:nth-child(1) {
+    transform: rotate(45deg) translateY(8px);
+}
+
+.hamburger.active .bar:nth-child(2) {
+    transform: rotate(-45deg) translateY(-8px);
+}
+
+.menu {
+    position: absolute;
+    top: calc(100vh - 90%);
+    background-color: var(--blue-600);
+    right: 0;
+    transform: translateX(100%);
+    width: 420px;
+    height: calc(100vh - 10%);
+    padding: 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    transition: all .5s ease-in-out;
+    /* animation: slideIn .5s ease-in-out; */
+}
+
+.menu.active {
+    transform: translateX(0);
+
+}
+
+.menu-links {
+    text-align: right;
+
+}
+
+.menu-links a {
+    color: var(--white);
+    text-decoration: none;
+
+}
+
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.section {
+    border-collapse: collapse;
+    border: 1px solid var(--blue-400);
+    padding-left: 64px;
+    flex: 20;
+}
+
+.stats {
+    border: 1px solid var(--blue-400);
+    padding: 24px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 64px;
+}
+
+.stats:hover {
+    background-color: var(--blue-400);
+    cursor: pointer;
+}
+
+.icon {
+    width: 32px;
+}
+
+.nav,
+footer {
+    flex: 1;
+    padding: 32px 64px;
+}
+
+@media(max-width: 576px) {
+    h1 {
+        max-width: 480px;
+        font-size: 56px;
+    }
+
+    h2 {
+        font-size: 32px;
+    }
+
+    .p1 {
+        /* (paragraph) */
+        line-height: 160%;
+        font-size: 16px;
+    }
+
+    .p2 {
+        /* (stat descriptions, nav, footer) */
+        line-height: 160%;
+        font-size: 13px;
+    }
+
+    .grid,
+    .grid-row-2 {
+        display: block;
+    }
+
+    .menu {
+        width: 100%;
+        height: auto;
+        gap: 16px;
+    }
+
+    .menu-links {
+        text-align: center;
+    }
+
+    .hero {
+        max-width: 480px;
+        padding: 48px 24px;
+    }
+
+    .stats {
+        padding: 24px 24px;
+        gap: 120px;
+    }
+
+    .section {
+        padding-left: 0px;
+    }
+
+    .nav,
+    footer {
+        padding: 24px 24px;
+    }
+}
+
+@keyframes slideIn {
+    0% {
+        transform: translateX(100%);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
